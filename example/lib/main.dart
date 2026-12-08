@@ -42,8 +42,8 @@ class _ChordPageState extends State<ChordPage> {
   final _playback = ChordPlayback();
   final _chord = TextEditingController(text: 'Cm7/G');
 
-  /// The keys held down now.
-  final _held = <int>{};
+  /// How many fingers are holding each key.
+  final _held = <int, int>{};
 
   /// The keys of the last thing played: every key pressed since no key was
   /// held.
@@ -112,17 +112,32 @@ class _ChordPageState extends State<ChordPage> {
   }
 
   void _press(int key) {
+    final fingers = _held[key] ?? 0;
+    if (fingers > 0) {
+      _held[key] = fingers + 1;
+      return;
+    }
     _playback.start(firstKeyMidi + key);
     setState(() {
       if (_held.isEmpty) _played.clear();
-      _held.add(key);
+      _held[key] = 1;
       _played.add(key);
     });
   }
 
   void _release(int key) {
+    final fingers = _held[key];
+    if (fingers == null) return;
+    if (fingers > 1) {
+      _held[key] = fingers - 1;
+      return;
+    }
     _playback.stop(firstKeyMidi + key);
-    setState(() => _held.remove(key));
+    if (mounted) {
+      setState(() => _held.remove(key));
+    } else {
+      _held.remove(key);
+    }
   }
 
   @override
@@ -217,13 +232,13 @@ class _ChordPageState extends State<ChordPage> {
                       ? PianoKeyboard(
                           chord: _chord.text,
                           octave: _octave,
-                          pressedKeys: _held,
+                          pressedKeys: _held.keys.toSet(),
                           onKeyTap: _press,
                           onKeyRelease: _release,
                         )
                       : PianoKeyboard.info(
                           info,
-                          pressedKeys: {..._held, ..._sounding},
+                          pressedKeys: {..._held.keys, ..._sounding},
                           onKeyTap: _press,
                           onKeyRelease: _release,
                         ),

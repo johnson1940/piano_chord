@@ -1,10 +1,10 @@
 name: piano_chord
 description: >-
-  Any chord on a piano keyboard, each note spelled as musicians write it
-  (Cm has Eb, not D#). Play it, name the chord some keys make, transpose.
+  Interactive piano keyboard with chord diagrams, correctly spelled notes,
+  inversions, transposition, and chord recognition. Audio uses app callbacks.
 version: 0.2.0
-# homepage: https://github.com/<you>/piano_chord
-# repository: https://github.com/<you>/piano_chord
+repository: https://github.com/johnson1940/piano_chord
+issue_tracker: https://github.com/johnson1940/piano_chord/issues
 topics:
   - music
   - piano
