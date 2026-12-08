@@ -1,0 +1,32 @@
+name: piano_chord
+description: >-
+  Any chord on a piano keyboard, each note spelled as musicians write it
+  (Cm has Eb, not D#). Play it, name the chord some keys make, transpose.
+version: 0.2.0
+# homepage: https://github.com/<you>/piano_chord
+# repository: https://github.com/<you>/piano_chord
+topics:
+  - music
+  - piano
+  - chords
+  - keyboard
+
+screenshots:
+  - description: Cm7/G in root position on the piano keyboard, with its notes.
+    path: doc/screenshots/root_position.jpg
+  - description: Cm7/G in 3rd inversion on the piano keyboard.
+    path: doc/screenshots/third_inversion.jpg
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
