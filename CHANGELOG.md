@@ -1,3 +1,9 @@
+## 0.2.1
+
+* Show the example screenshots near the top of the README using absolute
+  image URLs, so they can render on pub.dev.
+* Add direct GitHub repository and issue tracker links to the README.
+
 ## 0.2.0
 
 * Octaves and inversions: `chordInfo(chord, inversion:, open:, octave:)`,

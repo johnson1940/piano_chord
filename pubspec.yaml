@@ -2,7 +2,7 @@ name: piano_chord
 description: >-
   Interactive piano keyboard with chord diagrams, correctly spelled notes,
   inversions, transposition, and chord recognition. Audio uses app callbacks.
-version: 0.2.0
+version: 0.2.1
 repository: https://github.com/johnson1940/piano_chord
 issue_tracker: https://github.com/johnson1940/piano_chord/issues
 topics:

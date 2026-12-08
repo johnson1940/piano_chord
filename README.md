@@ -3,6 +3,12 @@
 Show any chord on a piano keyboard in Flutter, with every note spelled
 the way musicians write it.
 
+| Cm7/G in root position | Cm7/G in 3rd inversion |
+| --- | --- |
+| ![Cm7/G in root position with the highlighted keys and note names](https://raw.githubusercontent.com/johnson1940/piano_chord/main/doc/screenshots/root_position.jpg) | ![Cm7/G in 3rd inversion with B flat above the G bass](https://raw.githubusercontent.com/johnson1940/piano_chord/main/doc/screenshots/third_inversion.jpg) |
+
+[GitHub repository](https://github.com/johnson1940/piano_chord) · [Report an issue](https://github.com/johnson1940/piano_chord/issues)
+
 ## The problem
 
 Apps that teach or show chords need to answer one question: *which keys do
@@ -34,21 +40,6 @@ keyboard:
 ```dart
 PianoKeyboard(chord: 'Cm7/G')
 ```
-
-<table>
-  <tr>
-    <td align="center">
-      <img src="doc/screenshots/root_position.jpg" width="280" alt="Cm7/G in root position on the keyboard, with its notes listed below">
-    </td>
-    <td align="center">
-      <img src="doc/screenshots/third_inversion.jpg" width="280" alt="Cm7/G in 3rd inversion, with Bb lowest above the G bass">
-    </td>
-  </tr>
-  <tr>
-    <td align="center"><b>Cm7/G</b>, root position</td>
-    <td align="center"><b>Cm7/G</b>, 3rd inversion</td>
-  </tr>
-</table>
 
 For Cm7/G, the keyboard lights G in the bass, then C, Eb, G and Bb. The
 root is in a deeper colour, the bass in a colour of its own, and each note
@@ -98,7 +89,7 @@ is named with its part in the chord.
 
 ```yaml
 dependencies:
-  piano_chord: ^0.2.0
+  piano_chord: ^0.2.1
 ```
 
 ```dart
