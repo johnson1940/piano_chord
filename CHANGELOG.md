@@ -1,3 +1,9 @@
+## 0.2.1
+
+* Show the example screenshots near the top of the README using absolute
+  image URLs, so they can render on pub.dev.
+* Add direct GitHub repository and issue tracker links to the README.
+
 ## 0.2.0
 
 * Octaves and inversions: `chordInfo(chord, inversion:, open:, octave:)`,
@@ -65,6 +71,10 @@
   make one.
 
 ### Fixes
+
+* Extended chord inversions put the selected chord tone at the bottom,
+  including when it starts more than an octave above the root.
+* The example keeps a key pressed until the last finger on it lifts.
 
 * Note names on keys are never cut short in large text (Db showed as D):
   they shrink to fit.

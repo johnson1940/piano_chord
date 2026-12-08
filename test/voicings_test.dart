@@ -22,6 +22,22 @@ void main() {
     expect(() => chordInfo('C', inversion: -1), throwsRangeError);
   });
 
+  test('extended chord inversions put the selected tone lowest', () {
+    for (final symbol in ['Cadd9', 'Cmaj9', 'C13']) {
+      final rootPosition = chordInfo(symbol)!;
+      for (final (inversion, bass) in rootPosition.notes.indexed) {
+        for (final open in [false, true]) {
+          final voicing = chordInfo(symbol, inversion: inversion, open: open)!;
+          expect(voicing.notes.first, bass, reason: voicing.voicing);
+          expect(
+            voicing.notes.map((note) => note.role),
+            unorderedEquals(rootPosition.notes.map((note) => note.role)),
+          );
+        }
+      }
+    }
+  });
+
   test('open: the second note from the bottom an octave up', () {
     final open = chordInfo('C', open: true)!;
     expect(open.keys, [0, 7, 16]);

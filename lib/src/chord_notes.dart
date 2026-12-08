@@ -451,9 +451,12 @@ ChordInfo? chordInfo(
 
   RangeError.checkValueInInterval(inversion, 0, notes.length - 1, 'inversion');
   int byKey(ChordNote a, ChordNote b) => a.key.compareTo(b.key);
-  // An inversion: the lowest notes an octave higher, in turn.
+  // Raise each preceding tone above the inversion bass, which may be
+  // more than an octave above the root in an extended chord.
+  final inversionBass = notes[inversion].key;
   notes = [
-    for (final (i, n) in notes.indexed) i < inversion ? _moved(n, 12) : n,
+    for (final (i, n) in notes.indexed)
+      i < inversion ? _moved(n, ((inversionBass - n.key) ~/ 12 + 1) * 12) : n,
   ]..sort(byKey);
   if (open) {
     notes = [for (final (i, n) in notes.indexed) i == 1 ? _moved(n, 12) : n]
